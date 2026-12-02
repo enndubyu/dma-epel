@@ -1,0 +1,8 @@
+Changelog author: Nick Winterer <nw@berkeley.edu>; version-release: 0.14-3
+setting SOURCE_DATE_EPOCH=1793318400
+Wrote: /tmp/tmp.QWJQB3CSLa/SRPMS/dma-0.14-3.src.rpm
+Snapshot commit: f4e1d913e6f393a830a5eaddfcbf48d47a796b70; release: 3
+Changelog author: Nick Winterer <nw@berkeley.edu>; version-release: 0.14^git499.gf4e1d913e6f3-3
+setting SOURCE_DATE_EPOCH=1793318400
+Wrote: /tmp/tmp.5cPkBBAAXG/rpmbuild/SRPMS/dma-git-0.14^git499.gf4e1d913e6f3-3.src.rpm
+master=f4e1d913e6f393a830a5eaddfcbf48d47a796b70 count=499 version=0.14^git499.gf4e1d913e6f3

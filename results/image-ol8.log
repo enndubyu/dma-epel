@@ -1,0 +1,401 @@
+STEP 1/7: FROM docker.io/library/oraclelinux:8
+Trying to pull docker.io/library/oraclelinux:8...
+Getting image source signatures
+Copying blob sha256:60f7776636c5abf702a818017b6764168fb0fdc558441b1de0a44b0a94ac06af
+Copying config sha256:3323ba3bfd1af860872d4eeebaa761ca5c5467979342aace2b24215906ba7e2a
+Writing manifest to image destination
+STEP 2/7: ARG EL_VERSION
+--> 71539bb0a527
+STEP 3/7: ARG ENABLE_EPEL=0
+--> b963e6cb32f9
+STEP 4/7: RUN dnf -y install dnf-plugins-core oraclelinux-release-el${EL_VERSION}     && dnf config-manager --set-enabled ol${EL_VERSION}_codeready_builder     && if [ "$ENABLE_EPEL" = 1 ]; then dnf -y install oracle-epel-release-el${EL_VERSION}; fi     && dnf -y install rpm-build redhat-rpm-config gcc gcc-c++ make        patch diffutils findutils tar gzip bzip2 xz unzip shadow-utils util-linux git-core python3     && useradd --create-home builder     && dnf clean all
+Oracle Linux 8 BaseOS Latest (x86_64)           2.7 MB/s | 186 MB     01:09    
+Oracle Linux 8 Application Stream (x86_64)      3.4 MB/s |  90 MB     00:26    
+Last metadata expiration check: 0:00:43 ago on Wed Dec  2 09:54:35 2026.
+Package dnf-plugins-core-4.0.21-25.0.1.el8.noarch is already installed.
+Package oraclelinux-release-el8-1.0-38.el8.x86_64 is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!
+Oracle Linux 8 BaseOS Latest (x86_64)            10 kB/s | 4.3 kB     00:00    
+Oracle Linux 8 Application Stream (x86_64)       10 kB/s | 4.5 kB     00:00    
+Oracle Linux 8 CodeReady Builder (x86_64) - Uns 2.0 MB/s |  16 MB     00:08    
+Dependencies resolved.
+================================================================================
+ Package                    Arch      Version        Repository            Size
+================================================================================
+Installing:
+ oracle-epel-release-el8    x86_64    1.0-5.el8      ol8_baseos_latest     15 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 15 k
+Installed size: 18 k
+Downloading Packages:
+oracle-epel-release-el8-1.0-5.el8.x86_64.rpm     32 kB/s |  15 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            31 kB/s |  15 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : oracle-epel-release-el8-1.0-5.el8.x86_64               1/1 
+  Verifying        : oracle-epel-release-el8-1.0-5.el8.x86_64               1/1 
+
+Installed:
+  oracle-epel-release-el8-1.0-5.el8.x86_64                                      
+
+Complete!
+Oracle Linux 8 EPEL Packages for Development (x 2.8 MB/s | 125 MB     00:44    
+Oracle Linux 8 EPEL Modular Packages for Develo 248 kB/s | 332 kB     00:01    
+Package diffutils-3.6-6.el8.x86_64 is already installed.
+Package findutils-1:4.6.0-24.el8_10.x86_64 is already installed.
+Package tar-2:1.30-13.el8_10.x86_64 is already installed.
+Package gzip-1.9-15.el8_10.x86_64 is already installed.
+Package shadow-utils-2:4.6-23.el8_10.x86_64 is already installed.
+Package util-linux-2.32.1-50.0.1.el8_10.x86_64 is already installed.
+Dependencies resolved.
+======================================================================================================
+ Package                      Arch    Version                                 Repository          Size
+======================================================================================================
+Installing:
+ bzip2                        x86_64  1.0.6-28.el8_10                         ol8_baseos_latest   59 k
+ gcc                          x86_64  8.5.0-31.0.1.el8_10                     ol8_appstream       23 M
+ gcc-c++                      x86_64  8.5.0-31.0.1.el8_10                     ol8_appstream       12 M
+ git-core                     x86_64  2.43.7-2.el8_10                         ol8_appstream       11 M
+ make                         x86_64  1:4.2.1-11.el8                          ol8_baseos_latest  498 k
+ patch                        x86_64  2.7.6-12.el8_10                         ol8_baseos_latest  137 k
+ python36                     x86_64  3.6.8-39.module+el8.10.0+90473+c30184f9 ol8_appstream       18 k
+ redhat-rpm-config            noarch  131-1.0.1.el8                           ol8_appstream       91 k
+ rpm-build                    x86_64  4.14.3-34.0.1.el8_10                    ol8_appstream      175 k
+ unzip                        x86_64  6.0-48.0.1.el8_10                       ol8_baseos_latest  195 k
+ xz                           x86_64  5.2.4-4.el8_6                           ol8_baseos_latest  153 k
+Installing dependencies:
+ annobin                      x86_64  13.27-1.el8_10                          ol8_appstream      793 k
+ binutils                     x86_64  2.30-128.0.1.el8_10                     ol8_baseos_latest  5.9 M
+ cpio                         x86_64  2.12-11.el8                             ol8_baseos_latest  266 k
+ cpp                          x86_64  8.5.0-31.0.1.el8_10                     ol8_appstream       10 M
+ dwz                          x86_64  0.12-10.el8                             ol8_appstream      109 k
+ efi-srpm-macros              noarch  3-3.0.1.el8                             ol8_appstream       22 k
+ elfutils                     x86_64  0.190-2.el8                             ol8_baseos_latest  570 k
+ file                         x86_64  5.33-27.el8_10                          ol8_baseos_latest   76 k
+ gc                           x86_64  7.6.4-3.el8                             ol8_appstream      109 k
+ gcc-plugin-annobin           x86_64  8.5.0-31.0.1.el8_10                     ol8_appstream       50 k
+ gdb-headless                 x86_64  8.2-20.1.0.1.el8_10                     ol8_appstream      3.7 M
+ ghc-srpm-macros              noarch  1.4.2-7.el8                             ol8_appstream      9.3 k
+ glibc-devel                  x86_64  2.28-251.0.5.el8_10.53                  ol8_baseos_latest   95 k
+ glibc-gconv-extra            x86_64  2.28-251.0.5.el8_10.53                  ol8_baseos_latest  1.6 M
+ glibc-headers                x86_64  2.28-251.0.5.el8_10.53                  ol8_baseos_latest  505 k
+ go-srpm-macros               noarch  2-17.el8                                ol8_appstream       13 k
+ guile                        x86_64  5:2.0.14-7.0.1.el8                      ol8_appstream      3.5 M
+ isl                          x86_64  0.16.1-6.el8                            ol8_appstream      841 k
+ kernel-headers               x86_64  4.18.0-553.191.1.el8_10                 ol8_baseos_latest   12 M
+ less                         x86_64  530-3.el8_10                            ol8_baseos_latest  163 k
+ libatomic_ops                x86_64  7.6.2-3.el8                             ol8_appstream       38 k
+ libbabeltrace                x86_64  1.5.4-4.el8                             ol8_baseos_latest  200 k
+ libgomp                      x86_64  8.5.0-31.0.1.el8_10                     ol8_baseos_latest  219 k
+ libipt                       x86_64  1.6.1-8.el8                             ol8_appstream       50 k
+ libmpc                       x86_64  1.1.0-9.1.el8                           ol8_appstream       61 k
+ libpkgconf                   x86_64  1.4.2-1.el8                             ol8_baseos_latest   35 k
+ libstdc++-devel              x86_64  8.5.0-31.0.1.el8_10                     ol8_appstream      2.1 M
+ libtool-ltdl                 x86_64  2.4.6-25.el8                            ol8_baseos_latest   58 k
+ libxcrypt-devel              x86_64  4.1.1-6.el8                             ol8_baseos_latest   25 k
+ ocaml-srpm-macros            noarch  5-4.el8                                 ol8_appstream      9.3 k
+ openblas-srpm-macros         noarch  2-2.el8                                 ol8_appstream      7.9 k
+ perl-srpm-macros             noarch  1-25.el8                                ol8_appstream       11 k
+ pkgconf                      x86_64  1.4.2-1.el8                             ol8_baseos_latest   38 k
+ pkgconf-m4                   noarch  1.4.2-1.el8                             ol8_baseos_latest   17 k
+ pkgconf-pkg-config           x86_64  1.4.2-1.el8                             ol8_baseos_latest   15 k
+ platform-python-pip          noarch  9.0.3-24.el8                            ol8_baseos_latest  1.6 M
+ python-rpm-macros            noarch  3-45.el8                                ol8_appstream       16 k
+ python-srpm-macros           noarch  3-45.el8                                ol8_appstream       16 k
+ python3-pip                  noarch  9.0.3-24.el8                            ol8_appstream       19 k
+ python3-rpm-macros           noarch  3-45.el8                                ol8_appstream       15 k
+ python3-setuptools           noarch  39.2.0-9.el8_10                         ol8_baseos_latest  162 k
+ qt5-srpm-macros              noarch  5.15.3-1.el8                            ol8_appstream       11 k
+ rust-srpm-macros             noarch  5-2.el8                                 ol8_appstream      9.2 k
+ zip                          x86_64  3.0-23.el8                              ol8_baseos_latest  270 k
+ zstd                         x86_64  1.4.4-1.0.1.el8                         ol8_appstream      393 k
+Installing weak dependencies:
+ elfutils-debuginfod-client   x86_64  0.190-2.el8                             ol8_baseos_latest   75 k
+Enabling module streams:
+ python36                             3.6                                                             
+
+Transaction Summary
+======================================================================================================
+Install  57 Packages
+
+Total download size: 94 M
+Installed size: 244 M
+Downloading Packages:
+(1/57): bzip2-1.0.6-28.el8_10.x86_64.rpm         83 kB/s |  59 kB     00:00    
+(2/57): cpio-2.12-11.el8.x86_64.rpm             255 kB/s | 266 kB     00:01    
+(3/57): elfutils-debuginfod-client-0.190-2.el8. 329 kB/s |  75 kB     00:00    
+(4/57): file-5.33-27.el8_10.x86_64.rpm          408 kB/s |  76 kB     00:00    
+(5/57): elfutils-0.190-2.el8.x86_64.rpm         726 kB/s | 570 kB     00:00    
+(6/57): glibc-devel-2.28-251.0.5.el8_10.53.x86_ 538 kB/s |  95 kB     00:00    
+(7/57): glibc-headers-2.28-251.0.5.el8_10.53.x8 669 kB/s | 505 kB     00:00    
+(8/57): glibc-gconv-extra-2.28-251.0.5.el8_10.5 1.1 MB/s | 1.6 MB     00:01    
+(9/57): less-530-3.el8_10.x86_64.rpm            690 kB/s | 163 kB     00:00    
+(10/57): libbabeltrace-1.5.4-4.el8.x86_64.rpm   459 kB/s | 200 kB     00:00    
+(11/57): libgomp-8.5.0-31.0.1.el8_10.x86_64.rpm 495 kB/s | 219 kB     00:00    
+(12/57): libpkgconf-1.4.2-1.el8.x86_64.rpm      205 kB/s |  35 kB     00:00    
+(13/57): libtool-ltdl-2.4.6-25.el8.x86_64.rpm   261 kB/s |  58 kB     00:00    
+(14/57): libxcrypt-devel-4.1.1-6.el8.x86_64.rpm 153 kB/s |  25 kB     00:00    
+(15/57): make-4.2.1-11.el8.x86_64.rpm           662 kB/s | 498 kB     00:00    
+(16/57): binutils-2.30-128.0.1.el8_10.x86_64.rp 1.1 MB/s | 5.9 MB     00:05    
+(17/57): patch-2.7.6-12.el8_10.x86_64.rpm       852 kB/s | 137 kB     00:00    
+(18/57): pkgconf-1.4.2-1.el8.x86_64.rpm         248 kB/s |  38 kB     00:00    
+(19/57): pkgconf-m4-1.4.2-1.el8.noarch.rpm      124 kB/s |  17 kB     00:00    
+(20/57): pkgconf-pkg-config-1.4.2-1.el8.x86_64. 103 kB/s |  15 kB     00:00    
+(21/57): python3-setuptools-39.2.0-9.el8_10.noa 659 kB/s | 162 kB     00:00    
+(22/57): unzip-6.0-48.0.1.el8_10.x86_64.rpm     431 kB/s | 195 kB     00:00    
+(23/57): xz-5.2.4-4.el8_6.x86_64.rpm            563 kB/s | 153 kB     00:00    
+(24/57): platform-python-pip-9.0.3-24.el8.noarc 1.3 MB/s | 1.6 MB     00:01    
+(25/57): zip-3.0-23.el8.x86_64.rpm              808 kB/s | 270 kB     00:00    
+(26/57): annobin-13.27-1.el8_10.x86_64.rpm      1.1 MB/s | 793 kB     00:00    
+(27/57): dwz-0.12-10.el8.x86_64.rpm             627 kB/s | 109 kB     00:00    
+(28/57): efi-srpm-macros-3-3.0.1.el8.noarch.rpm 132 kB/s |  22 kB     00:00    
+(29/57): gc-7.6.4-3.el8.x86_64.rpm              392 kB/s | 109 kB     00:00    
+(30/57): kernel-headers-4.18.0-553.191.1.el8_10 1.3 MB/s |  12 MB     00:08    
+(31/57): cpp-8.5.0-31.0.1.el8_10.x86_64.rpm     1.1 MB/s |  10 MB     00:09    
+(32/57): gcc-plugin-annobin-8.5.0-31.0.1.el8_10 263 kB/s |  50 kB     00:00    
+(33/57): gdb-headless-8.2-20.1.0.1.el8_10.x86_6 1.0 MB/s | 3.7 MB     00:03    
+(34/57): ghc-srpm-macros-1.4.2-7.el8.noarch.rpm  54 kB/s | 9.3 kB     00:00    
+(35/57): gcc-c++-8.5.0-31.0.1.el8_10.x86_64.rpm 1.1 MB/s |  12 MB     00:11    
+(36/57): go-srpm-macros-2-17.el8.noarch.rpm      89 kB/s |  13 kB     00:00    
+(37/57): guile-2.0.14-7.0.1.el8.x86_64.rpm      878 kB/s | 3.5 MB     00:04    
+(38/57): isl-0.16.1-6.el8.x86_64.rpm            752 kB/s | 841 kB     00:01    
+(39/57): libatomic_ops-7.6.2-3.el8.x86_64.rpm   204 kB/s |  38 kB     00:00    
+(40/57): libipt-1.6.1-8.el8.x86_64.rpm          282 kB/s |  50 kB     00:00    
+(41/57): libmpc-1.1.0-9.1.el8.x86_64.rpm        258 kB/s |  61 kB     00:00    
+(42/57): libstdc++-devel-8.5.0-31.0.1.el8_10.x8 873 kB/s | 2.1 MB     00:02    
+(43/57): ocaml-srpm-macros-5-4.el8.noarch.rpm    51 kB/s | 9.3 kB     00:00    
+(44/57): gcc-8.5.0-31.0.1.el8_10.x86_64.rpm     1.0 MB/s |  23 MB     00:23    
+(45/57): git-core-2.43.7-2.el8_10.x86_64.rpm    1.0 MB/s |  11 MB     00:10    
+(46/57): openblas-srpm-macros-2-2.el8.noarch.rp  49 kB/s | 7.9 kB     00:00    
+(47/57): perl-srpm-macros-1-25.el8.noarch.rpm    78 kB/s |  11 kB     00:00    
+(48/57): python-rpm-macros-3-45.el8.noarch.rpm  130 kB/s |  16 kB     00:00    
+(49/57): python-srpm-macros-3-45.el8.noarch.rpm 104 kB/s |  16 kB     00:00    
+(50/57): python3-pip-9.0.3-24.el8.noarch.rpm    141 kB/s |  19 kB     00:00    
+(51/57): python3-rpm-macros-3-45.el8.noarch.rpm 109 kB/s |  15 kB     00:00    
+(52/57): python36-3.6.8-39.module+el8.10.0+9047 124 kB/s |  18 kB     00:00    
+(53/57): qt5-srpm-macros-5.15.3-1.el8.noarch.rp  86 kB/s |  11 kB     00:00    
+(54/57): redhat-rpm-config-131-1.0.1.el8.noarch 462 kB/s |  91 kB     00:00    
+(55/57): rust-srpm-macros-5-2.el8.noarch.rpm     55 kB/s | 9.2 kB     00:00    
+(56/57): rpm-build-4.14.3-34.0.1.el8_10.x86_64. 650 kB/s | 175 kB     00:00    
+(57/57): zstd-1.4.4-1.0.1.el8.x86_64.rpm        1.1 MB/s | 393 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           2.9 MB/s |  94 MB     00:32     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : python-srpm-macros-3-45.el8.noarch                    1/57 
+  Installing       : libmpc-1.1.0-9.1.el8.x86_64                           2/57 
+  Installing       : unzip-6.0-48.0.1.el8_10.x86_64                        3/57 
+  Installing       : file-5.33-27.el8_10.x86_64                            4/57 
+  Installing       : binutils-2.30-128.0.1.el8_10.x86_64                   5/57 
+  Running scriptlet: binutils-2.30-128.0.1.el8_10.x86_64                   5/57 
+  Installing       : zip-3.0-23.el8.x86_64                                 6/57 
+  Installing       : cpp-8.5.0-31.0.1.el8_10.x86_64                        7/57 
+  Running scriptlet: cpp-8.5.0-31.0.1.el8_10.x86_64                        7/57 
+  Installing       : python-rpm-macros-3-45.el8.noarch                     8/57 
+  Installing       : python3-rpm-macros-3-45.el8.noarch                    9/57 
+  Installing       : zstd-1.4.4-1.0.1.el8.x86_64                          10/57 
+  Installing       : rust-srpm-macros-5-2.el8.noarch                      11/57 
+  Installing       : qt5-srpm-macros-5.15.3-1.el8.noarch                  12/57 
+  Installing       : perl-srpm-macros-1-25.el8.noarch                     13/57 
+  Installing       : openblas-srpm-macros-2-2.el8.noarch                  14/57 
+  Installing       : ocaml-srpm-macros-5-4.el8.noarch                     15/57 
+  Installing       : libstdc++-devel-8.5.0-31.0.1.el8_10.x86_64           16/57 
+  Installing       : libipt-1.6.1-8.el8.x86_64                            17/57 
+  Installing       : libatomic_ops-7.6.2-3.el8.x86_64                     18/57 
+  Installing       : gc-7.6.4-3.el8.x86_64                                19/57 
+  Installing       : isl-0.16.1-6.el8.x86_64                              20/57 
+  Running scriptlet: isl-0.16.1-6.el8.x86_64                              20/57 
+  Installing       : go-srpm-macros-2-17.el8.noarch                       21/57 
+  Installing       : ghc-srpm-macros-1.4.2-7.el8.noarch                   22/57 
+  Installing       : efi-srpm-macros-3-3.0.1.el8.noarch                   23/57 
+  Installing       : dwz-0.12-10.el8.x86_64                               24/57 
+  Installing       : xz-5.2.4-4.el8_6.x86_64                              25/57 
+  Installing       : python3-setuptools-39.2.0-9.el8_10.noarch            26/57 
+  Installing       : platform-python-pip-9.0.3-24.el8.noarch              27/57 
+  Installing       : python36-3.6.8-39.module+el8.10.0+90473+c30184f9.x   28/57 
+  Running scriptlet: python36-3.6.8-39.module+el8.10.0+90473+c30184f9.x   28/57 
+  Installing       : python3-pip-9.0.3-24.el8.noarch                      29/57 
+  Installing       : pkgconf-m4-1.4.2-1.el8.noarch                        30/57 
+  Installing       : patch-2.7.6-12.el8_10.x86_64                         31/57 
+  Installing       : libtool-ltdl-2.4.6-25.el8.x86_64                     32/57 
+  Running scriptlet: libtool-ltdl-2.4.6-25.el8.x86_64                     32/57 
+  Installing       : guile-5:2.0.14-7.0.1.el8.x86_64                      33/57 
+  Running scriptlet: guile-5:2.0.14-7.0.1.el8.x86_64                      33/57 
+  Installing       : libpkgconf-1.4.2-1.el8.x86_64                        34/57 
+  Installing       : pkgconf-1.4.2-1.el8.x86_64                           35/57 
+  Installing       : pkgconf-pkg-config-1.4.2-1.el8.x86_64                36/57 
+  Installing       : libgomp-8.5.0-31.0.1.el8_10.x86_64                   37/57 
+  Running scriptlet: libgomp-8.5.0-31.0.1.el8_10.x86_64                   37/57 
+  Installing       : libbabeltrace-1.5.4-4.el8.x86_64                     38/57 
+  Running scriptlet: libbabeltrace-1.5.4-4.el8.x86_64                     38/57 
+  Installing       : gdb-headless-8.2-20.1.0.1.el8_10.x86_64              39/57 
+  Installing       : less-530-3.el8_10.x86_64                             40/57 
+  Installing       : kernel-headers-4.18.0-553.191.1.el8_10.x86_64        41/57 
+  Running scriptlet: glibc-headers-2.28-251.0.5.el8_10.53.x86_64          42/57 
+  Installing       : glibc-headers-2.28-251.0.5.el8_10.53.x86_64          42/57 
+  Installing       : libxcrypt-devel-4.1.1-6.el8.x86_64                   43/57 
+  Installing       : glibc-devel-2.28-251.0.5.el8_10.53.x86_64            44/57 
+  Running scriptlet: glibc-devel-2.28-251.0.5.el8_10.53.x86_64            44/57 
+  Installing       : gcc-8.5.0-31.0.1.el8_10.x86_64                       45/57 
+  Running scriptlet: gcc-8.5.0-31.0.1.el8_10.x86_64                       45/57 
+  Installing       : annobin-13.27-1.el8_10.x86_64                        46/57 
+  Installing       : gcc-plugin-annobin-8.5.0-31.0.1.el8_10.x86_64        47/57 
+  Installing       : glibc-gconv-extra-2.28-251.0.5.el8_10.53.x86_64      48/57 
+  Running scriptlet: glibc-gconv-extra-2.28-251.0.5.el8_10.53.x86_64      48/57 
+  Installing       : redhat-rpm-config-131-1.0.1.el8.noarch               49/57 
+  Running scriptlet: redhat-rpm-config-131-1.0.1.el8.noarch               49/57 
+  Installing       : elfutils-debuginfod-client-0.190-2.el8.x86_64        50/57 
+  Installing       : elfutils-0.190-2.el8.x86_64                          51/57 
+  Installing       : cpio-2.12-11.el8.x86_64                              52/57 
+  Installing       : bzip2-1.0.6-28.el8_10.x86_64                         53/57 
+  Installing       : rpm-build-4.14.3-34.0.1.el8_10.x86_64                54/57 
+  Installing       : gcc-c++-8.5.0-31.0.1.el8_10.x86_64                   55/57 
+  Installing       : git-core-2.43.7-2.el8_10.x86_64                      56/57 
+  Installing       : make-1:4.2.1-11.el8.x86_64                           57/57 
+  Running scriptlet: make-1:4.2.1-11.el8.x86_64                           57/57 
+  Running scriptlet: guile-5:2.0.14-7.0.1.el8.x86_64                      57/57 
+  Running scriptlet: make-1:4.2.1-11.el8.x86_64                           57/57 
+  Verifying        : binutils-2.30-128.0.1.el8_10.x86_64                   1/57 
+  Verifying        : bzip2-1.0.6-28.el8_10.x86_64                          2/57 
+  Verifying        : cpio-2.12-11.el8.x86_64                               3/57 
+  Verifying        : elfutils-0.190-2.el8.x86_64                           4/57 
+  Verifying        : elfutils-debuginfod-client-0.190-2.el8.x86_64         5/57 
+  Verifying        : file-5.33-27.el8_10.x86_64                            6/57 
+  Verifying        : glibc-devel-2.28-251.0.5.el8_10.53.x86_64             7/57 
+  Verifying        : glibc-gconv-extra-2.28-251.0.5.el8_10.53.x86_64       8/57 
+  Verifying        : glibc-headers-2.28-251.0.5.el8_10.53.x86_64           9/57 
+  Verifying        : kernel-headers-4.18.0-553.191.1.el8_10.x86_64        10/57 
+  Verifying        : less-530-3.el8_10.x86_64                             11/57 
+  Verifying        : libbabeltrace-1.5.4-4.el8.x86_64                     12/57 
+  Verifying        : libgomp-8.5.0-31.0.1.el8_10.x86_64                   13/57 
+  Verifying        : libpkgconf-1.4.2-1.el8.x86_64                        14/57 
+  Verifying        : libtool-ltdl-2.4.6-25.el8.x86_64                     15/57 
+  Verifying        : libxcrypt-devel-4.1.1-6.el8.x86_64                   16/57 
+  Verifying        : make-1:4.2.1-11.el8.x86_64                           17/57 
+  Verifying        : patch-2.7.6-12.el8_10.x86_64                         18/57 
+  Verifying        : pkgconf-1.4.2-1.el8.x86_64                           19/57 
+  Verifying        : pkgconf-m4-1.4.2-1.el8.noarch                        20/57 
+  Verifying        : pkgconf-pkg-config-1.4.2-1.el8.x86_64                21/57 
+  Verifying        : platform-python-pip-9.0.3-24.el8.noarch              22/57 
+  Verifying        : python3-setuptools-39.2.0-9.el8_10.noarch            23/57 
+  Verifying        : unzip-6.0-48.0.1.el8_10.x86_64                       24/57 
+  Verifying        : xz-5.2.4-4.el8_6.x86_64                              25/57 
+  Verifying        : zip-3.0-23.el8.x86_64                                26/57 
+  Verifying        : annobin-13.27-1.el8_10.x86_64                        27/57 
+  Verifying        : cpp-8.5.0-31.0.1.el8_10.x86_64                       28/57 
+  Verifying        : dwz-0.12-10.el8.x86_64                               29/57 
+  Verifying        : efi-srpm-macros-3-3.0.1.el8.noarch                   30/57 
+  Verifying        : gc-7.6.4-3.el8.x86_64                                31/57 
+  Verifying        : gcc-8.5.0-31.0.1.el8_10.x86_64                       32/57 
+  Verifying        : gcc-c++-8.5.0-31.0.1.el8_10.x86_64                   33/57 
+  Verifying        : gcc-plugin-annobin-8.5.0-31.0.1.el8_10.x86_64        34/57 
+  Verifying        : gdb-headless-8.2-20.1.0.1.el8_10.x86_64              35/57 
+  Verifying        : ghc-srpm-macros-1.4.2-7.el8.noarch                   36/57 
+  Verifying        : git-core-2.43.7-2.el8_10.x86_64                      37/57 
+  Verifying        : go-srpm-macros-2-17.el8.noarch                       38/57 
+  Verifying        : guile-5:2.0.14-7.0.1.el8.x86_64                      39/57 
+  Verifying        : isl-0.16.1-6.el8.x86_64                              40/57 
+  Verifying        : libatomic_ops-7.6.2-3.el8.x86_64                     41/57 
+  Verifying        : libipt-1.6.1-8.el8.x86_64                            42/57 
+  Verifying        : libmpc-1.1.0-9.1.el8.x86_64                          43/57 
+  Verifying        : libstdc++-devel-8.5.0-31.0.1.el8_10.x86_64           44/57 
+  Verifying        : ocaml-srpm-macros-5-4.el8.noarch                     45/57 
+  Verifying        : openblas-srpm-macros-2-2.el8.noarch                  46/57 
+  Verifying        : perl-srpm-macros-1-25.el8.noarch                     47/57 
+  Verifying        : python-rpm-macros-3-45.el8.noarch                    48/57 
+  Verifying        : python-srpm-macros-3-45.el8.noarch                   49/57 
+  Verifying        : python3-pip-9.0.3-24.el8.noarch                      50/57 
+  Verifying        : python3-rpm-macros-3-45.el8.noarch                   51/57 
+  Verifying        : python36-3.6.8-39.module+el8.10.0+90473+c30184f9.x   52/57 
+  Verifying        : qt5-srpm-macros-5.15.3-1.el8.noarch                  53/57 
+  Verifying        : redhat-rpm-config-131-1.0.1.el8.noarch               54/57 
+  Verifying        : rpm-build-4.14.3-34.0.1.el8_10.x86_64                55/57 
+  Verifying        : rust-srpm-macros-5-2.el8.noarch                      56/57 
+  Verifying        : zstd-1.4.4-1.0.1.el8.x86_64                          57/57 
+
+Installed:
+  annobin-13.27-1.el8_10.x86_64                                                 
+  binutils-2.30-128.0.1.el8_10.x86_64                                           
+  bzip2-1.0.6-28.el8_10.x86_64                                                  
+  cpio-2.12-11.el8.x86_64                                                       
+  cpp-8.5.0-31.0.1.el8_10.x86_64                                                
+  dwz-0.12-10.el8.x86_64                                                        
+  efi-srpm-macros-3-3.0.1.el8.noarch                                            
+  elfutils-0.190-2.el8.x86_64                                                   
+  elfutils-debuginfod-client-0.190-2.el8.x86_64                                 
+  file-5.33-27.el8_10.x86_64                                                    
+  gc-7.6.4-3.el8.x86_64                                                         
+  gcc-8.5.0-31.0.1.el8_10.x86_64                                                
+  gcc-c++-8.5.0-31.0.1.el8_10.x86_64                                            
+  gcc-plugin-annobin-8.5.0-31.0.1.el8_10.x86_64                                 
+  gdb-headless-8.2-20.1.0.1.el8_10.x86_64                                       
+  ghc-srpm-macros-1.4.2-7.el8.noarch                                            
+  git-core-2.43.7-2.el8_10.x86_64                                               
+  glibc-devel-2.28-251.0.5.el8_10.53.x86_64                                     
+  glibc-gconv-extra-2.28-251.0.5.el8_10.53.x86_64                               
+  glibc-headers-2.28-251.0.5.el8_10.53.x86_64                                   
+  go-srpm-macros-2-17.el8.noarch                                                
+  guile-5:2.0.14-7.0.1.el8.x86_64                                               
+  isl-0.16.1-6.el8.x86_64                                                       
+  kernel-headers-4.18.0-553.191.1.el8_10.x86_64                                 
+  less-530-3.el8_10.x86_64                                                      
+  libatomic_ops-7.6.2-3.el8.x86_64                                              
+  libbabeltrace-1.5.4-4.el8.x86_64                                              
+  libgomp-8.5.0-31.0.1.el8_10.x86_64                                            
+  libipt-1.6.1-8.el8.x86_64                                                     
+  libmpc-1.1.0-9.1.el8.x86_64                                                   
+  libpkgconf-1.4.2-1.el8.x86_64                                                 
+  libstdc++-devel-8.5.0-31.0.1.el8_10.x86_64                                    
+  libtool-ltdl-2.4.6-25.el8.x86_64                                              
+  libxcrypt-devel-4.1.1-6.el8.x86_64                                            
+  make-1:4.2.1-11.el8.x86_64                                                    
+  ocaml-srpm-macros-5-4.el8.noarch                                              
+  openblas-srpm-macros-2-2.el8.noarch                                           
+  patch-2.7.6-12.el8_10.x86_64                                                  
+  perl-srpm-macros-1-25.el8.noarch                                              
+  pkgconf-1.4.2-1.el8.x86_64                                                    
+  pkgconf-m4-1.4.2-1.el8.noarch                                                 
+  pkgconf-pkg-config-1.4.2-1.el8.x86_64                                         
+  platform-python-pip-9.0.3-24.el8.noarch                                       
+  python-rpm-macros-3-45.el8.noarch                                             
+  python-srpm-macros-3-45.el8.noarch                                            
+  python3-pip-9.0.3-24.el8.noarch                                               
+  python3-rpm-macros-3-45.el8.noarch                                            
+  python3-setuptools-39.2.0-9.el8_10.noarch                                     
+  python36-3.6.8-39.module+el8.10.0+90473+c30184f9.x86_64                       
+  qt5-srpm-macros-5.15.3-1.el8.noarch                                           
+  redhat-rpm-config-131-1.0.1.el8.noarch                                        
+  rpm-build-4.14.3-34.0.1.el8_10.x86_64                                         
+  rust-srpm-macros-5-2.el8.noarch                                               
+  unzip-6.0-48.0.1.el8_10.x86_64                                                
+  xz-5.2.4-4.el8_6.x86_64                                                       
+  zip-3.0-23.el8.x86_64                                                         
+  zstd-1.4.4-1.0.1.el8.x86_64                                                   
+
+Complete!
+41 files removed
+--> c72bd8c0aa34
+STEP 5/7: COPY build-rpm.sh /usr/local/bin/build-rpm
+--> c96542cb5612
+STEP 6/7: RUN chmod 0755 /usr/local/bin/build-rpm
+--> 8aa5b6abd968
+STEP 7/7: ENTRYPOINT ["/usr/local/bin/build-rpm"]
+COMMIT localhost/dma-epel-builder:ol8-amd64
+--> 1aa6b95c3011
+Successfully tagged localhost/dma-epel-builder:ol8-amd64
+1aa6b95c3011bd8b59f5c320af8fe3e51d01f91208b14bf433f7eda6ea60ea0e

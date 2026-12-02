@@ -1,0 +1,270 @@
+Oracle Linux 8 EPEL Packages for Development (x 5.3 MB/s | 125 MB     00:23    
+Oracle Linux 8 EPEL Modular Packages for Develo 223 kB/s | 332 kB     00:01    
+Oracle Linux 8 BaseOS Latest (x86_64)           6.3 MB/s | 186 MB     00:29    
+Oracle Linux 8 Application Stream (x86_64)      3.9 MB/s |  90 MB     00:23    
+Oracle Linux 8 CodeReady Builder (x86_64) - Uns 2.8 MB/s |  16 MB     00:05    
+Last metadata expiration check: 0:00:01 ago on Wed Dec  2 10:12:57 2026.
+Package python36-3.6.8-39.module+el8.10.0+90473+c30184f9.x86_64 is already installed.
+Dependencies resolved.
+================================================================================
+ Package                 Arch   Version                 Repository         Size
+================================================================================
+Installing:
+ dma                     x86_64 0.14-3.el8              @commandline       53 k
+ dma-selinux             noarch 0.14-3.el8              @commandline       17 k
+ openssl                 x86_64 1:1.1.1k-19.el8_10      ol8_baseos_latest 711 k
+Upgrading:
+ openssl-libs            x86_64 1:1.1.1k-19.el8_10      ol8_baseos_latest 1.5 M
+Installing dependencies:
+ rpm-plugin-selinux      x86_64 4.14.3-34.0.1.el8_10    ol8_baseos_latest  78 k
+ selinux-policy          noarch 3.14.3-139.0.2.el8_10.2 ol8_baseos_latest 671 k
+ selinux-policy-targeted noarch 3.14.3-139.0.2.el8_10.2 ol8_baseos_latest  15 M
+Installing weak dependencies:
+ openssl-pkcs11          x86_64 0.4.10-3.el8            ol8_baseos_latest  66 k
+
+Transaction Summary
+================================================================================
+Install  7 Packages
+Upgrade  1 Package
+
+Total size: 18 M
+Total download size: 18 M
+Downloading Packages:
+(1/6): openssl-pkcs11-0.4.10-3.el8.x86_64.rpm    97 kB/s |  66 kB     00:00    
+(2/6): rpm-plugin-selinux-4.14.3-34.0.1.el8_10. 112 kB/s |  78 kB     00:00    
+(3/6): openssl-1.1.1k-19.el8_10.x86_64.rpm      510 kB/s | 711 kB     00:01    
+(4/6): selinux-policy-3.14.3-139.0.2.el8_10.2.n 909 kB/s | 671 kB     00:00    
+(5/6): openssl-libs-1.1.1k-19.el8_10.x86_64.rpm 1.7 MB/s | 1.5 MB     00:00    
+(6/6): selinux-policy-targeted-3.14.3-139.0.2.e 4.2 MB/s |  15 MB     00:03    
+--------------------------------------------------------------------------------
+Total                                           4.2 MB/s |  18 MB     00:04     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Upgrading        : openssl-libs-1:1.1.1k-19.el8_10.x86_64                 1/9 
+  Running scriptlet: openssl-libs-1:1.1.1k-19.el8_10.x86_64                 1/9 
+  Installing       : openssl-1:1.1.1k-19.el8_10.x86_64                      2/9 
+  Installing       : openssl-pkcs11-0.4.10-3.el8.x86_64                     3/9 
+  Installing       : rpm-plugin-selinux-4.14.3-34.0.1.el8_10.x86_64         4/9 
+  Installing       : selinux-policy-3.14.3-139.0.2.el8_10.2.noarch          5/9 
+  Running scriptlet: selinux-policy-3.14.3-139.0.2.el8_10.2.noarch          5/9 
+  Running scriptlet: selinux-policy-targeted-3.14.3-139.0.2.el8_10.2.noar   6/9 
+  Installing       : selinux-policy-targeted-3.14.3-139.0.2.el8_10.2.noar   6/9 
+  Running scriptlet: selinux-policy-targeted-3.14.3-139.0.2.el8_10.2.noar   6/9 
+  Installing       : dma-selinux-0.14-3.el8.noarch                          7/9 
+  Running scriptlet: dma-selinux-0.14-3.el8.noarch                          7/9 
+  Installing       : dma-0.14-3.el8.x86_64                                  8/9 
+  Running scriptlet: dma-0.14-3.el8.x86_64                                  8/9 
+  Cleanup          : openssl-libs-1:1.1.1k-18.el8_6.x86_64                  9/9 
+  Running scriptlet: openssl-libs-1:1.1.1k-18.el8_6.x86_64                  9/9 
+  Verifying        : openssl-1:1.1.1k-19.el8_10.x86_64                      1/9 
+  Verifying        : openssl-pkcs11-0.4.10-3.el8.x86_64                     2/9 
+  Verifying        : rpm-plugin-selinux-4.14.3-34.0.1.el8_10.x86_64         3/9 
+  Verifying        : selinux-policy-3.14.3-139.0.2.el8_10.2.noarch          4/9 
+  Verifying        : selinux-policy-targeted-3.14.3-139.0.2.el8_10.2.noar   5/9 
+  Verifying        : dma-0.14-3.el8.x86_64                                  6/9 
+  Verifying        : dma-selinux-0.14-3.el8.noarch                          7/9 
+  Verifying        : openssl-libs-1:1.1.1k-19.el8_10.x86_64                 8/9 
+  Verifying        : openssl-libs-1:1.1.1k-18.el8_6.x86_64                  9/9 
+
+Upgraded:
+  openssl-libs-1:1.1.1k-19.el8_10.x86_64                                        
+Installed:
+  dma-0.14-3.el8.x86_64                                                         
+  dma-selinux-0.14-3.el8.noarch                                                 
+  openssl-1:1.1.1k-19.el8_10.x86_64                                             
+  openssl-pkcs11-0.4.10-3.el8.x86_64                                            
+  rpm-plugin-selinux-4.14.3-34.0.1.el8_10.x86_64                                
+  selinux-policy-3.14.3-139.0.2.el8_10.2.noarch                                 
+  selinux-policy-targeted-3.14.3-139.0.2.el8_10.2.noarch                        
+
+Complete!
+/etc/dma/dma.conf: OK
+/etc/dma/auth.conf: OK
+/usr/sbin/sendmail.dma - priority 20
+dma_local
+/usr/sbin/dma	system_u:object_r:sendmail_exec_t:s0
+/usr/libexec/dma/dma-mbox-create	system_u:object_r:sendmail_exec_t:s0
+/etc/dma/auth.conf	system_u:object_r:etc_mail_t:s0
+/var/spool/dma	system_u:object_r:mqueue_spool_t:s0
+2755 root:mail /usr/sbin/dma
+4754 root:mail /usr/libexec/dma/dma-mbox-create
+Mail queue is empty
+starttls: received EHLO
+starttls: received STARTTLS
+starttls: received EHLO
+starttls: received AUTH
+starttls: received MAIL
+starttls: received RCPT
+starttls: received DATA
+starttls: received QUIT
+starttls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+implicit-tls: received EHLO
+implicit-tls: received AUTH
+implicit-tls: received MAIL
+implicit-tls: received RCPT
+implicit-tls: received DATA
+implicit-tls: received QUIT
+implicit-tls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+Last metadata expiration check: 0:00:56 ago on Wed Dec  2 10:12:57 2026.
+Error: 
+ Problem 1: package dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64 from @commandline conflicts with dma provided by dma-0.14-3.el8.x86_64 from @System
+  - conflicting requests
+  - problem with installed package dma-0.14-3.el8.x86_64
+ Problem 2: package dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noarch from @commandline conflicts with dma-selinux provided by dma-selinux-0.14-3.el8.noarch from @System
+  - conflicting requests
+  - problem with installed package dma-selinux-0.14-3.el8.noarch
+(try to add '--allowerasing' to command line to replace conflicting packages or '--skip-broken' to skip uninstallable packages or '--nobest' to use not only best candidate packages)
+Last metadata expiration check: 0:01:02 ago on Wed Dec  2 10:12:57 2026.
+Dependencies resolved.
+================================================================================
+ Package          Arch    Version                          Repository      Size
+================================================================================
+Installing:
+ dma-git          x86_64  0.14^git499.gf4e1d913e6f3-3.el8  @commandline    54 k
+ dma-git-selinux  noarch  0.14^git499.gf4e1d913e6f3-3.el8  @commandline    17 k
+Removing dependent packages:
+ dma              x86_64  0.14-3.el8                       @@commandline  102 k
+ dma-selinux      noarch  0.14-3.el8                       @@commandline   79 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+Remove   2 Packages
+
+Total size: 71 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         1/1 
+  Installing       : dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         1/4 
+warning: /etc/dma/auth.conf created as /etc/dma/auth.conf.rpmnew
+
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         1/4 
+  Installing       : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noar   2/4 
+  Running scriptlet: dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noar   2/4 
+libsemanage.semanage_direct_remove_key: Removing last dma_local module (no other dma_local module exists at another priority).
+
+  Erasing          : dma-selinux-0.14-3.el8.noarch                          3/4 
+  Running scriptlet: dma-selinux-0.14-3.el8.noarch                          3/4 
+  Running scriptlet: dma-0.14-3.el8.x86_64                                  4/4 
+  Erasing          : dma-0.14-3.el8.x86_64                                  4/4 
+  Running scriptlet: dma-0.14-3.el8.x86_64                                  4/4 
+  Verifying        : dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         1/4 
+  Verifying        : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noar   2/4 
+  Verifying        : dma-0.14-3.el8.x86_64                                  3/4 
+  Verifying        : dma-selinux-0.14-3.el8.noarch                          4/4 
+
+Installed:
+  dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64                                
+  dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noarch                        
+Removed:
+  dma-0.14-3.el8.x86_64              dma-selinux-0.14-3.el8.noarch             
+
+Complete!
+dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64
+dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noarch
+package dma is not installed
+package dma-selinux is not installed
+/etc/dma/dma.conf: OK
+/etc/dma/auth.conf: OK
+/usr/sbin/sendmail.dma-git - priority 20
+dma_git
+/usr/sbin/dma	system_u:object_r:sendmail_exec_t:s0
+/usr/libexec/dma/dma-mbox-create	system_u:object_r:sendmail_exec_t:s0
+/etc/dma/auth.conf	system_u:object_r:etc_mail_t:s0
+/var/spool/dma	system_u:object_r:mqueue_spool_t:s0
+2755 root:mail /usr/sbin/dma
+4754 root:mail /usr/libexec/dma/dma-mbox-create
+Mail queue is empty
+starttls: received EHLO
+starttls: received STARTTLS
+starttls: received EHLO
+starttls: received AUTH
+starttls: received MAIL
+starttls: received RCPT
+starttls: received DATA
+starttls: received QUIT
+starttls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+implicit-tls: received EHLO
+implicit-tls: received AUTH
+implicit-tls: received MAIL
+implicit-tls: received RCPT
+implicit-tls: received DATA
+implicit-tls: received QUIT
+implicit-tls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+Last metadata expiration check: 0:01:58 ago on Wed Dec  2 10:12:57 2026.
+Dependencies resolved.
+================================================================================
+ Package          Arch    Version                          Repository      Size
+================================================================================
+Installing:
+ dma              x86_64  0.14-3.el8                       @commandline    53 k
+ dma-selinux      noarch  0.14-3.el8                       @commandline    17 k
+Removing dependent packages:
+ dma-git          x86_64  0.14^git499.gf4e1d913e6f3-3.el8  @@commandline  102 k
+ dma-git-selinux  noarch  0.14^git499.gf4e1d913e6f3-3.el8  @@commandline   79 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+Remove   2 Packages
+
+Total size: 70 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Running scriptlet: dma-0.14-3.el8.x86_64                                  1/1 
+  Installing       : dma-0.14-3.el8.x86_64                                  1/4 
+warning: /etc/dma/auth.conf created as /etc/dma/auth.conf.rpmnew
+
+  Running scriptlet: dma-0.14-3.el8.x86_64                                  1/4 
+  Installing       : dma-selinux-0.14-3.el8.noarch                          2/4 
+  Running scriptlet: dma-selinux-0.14-3.el8.noarch                          2/4 
+libsemanage.semanage_direct_remove_key: Removing last dma_git module (no other dma_git module exists at another priority).
+
+  Erasing          : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noar   3/4 
+  Running scriptlet: dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noar   3/4 
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         4/4 
+  Erasing          : dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         4/4 
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         4/4 
+  Verifying        : dma-0.14-3.el8.x86_64                                  1/4 
+  Verifying        : dma-selinux-0.14-3.el8.noarch                          2/4 
+  Verifying        : dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64         3/4 
+  Verifying        : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noar   4/4 
+
+Installed:
+  dma-0.14-3.el8.x86_64              dma-selinux-0.14-3.el8.noarch             
+Removed:
+  dma-git-0.14^git499.gf4e1d913e6f3-3.el8.x86_64                                
+  dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el8.noarch                        
+
+Complete!
+dma-0.14-3.el8.x86_64
+dma-selinux-0.14-3.el8.noarch
+package dma-git is not installed
+package dma-git-selinux is not installed
+/etc/dma/dma.conf: OK
+/etc/dma/auth.conf: OK
+/usr/sbin/sendmail.dma - priority 20
+dma_local
+/usr/sbin/dma	system_u:object_r:sendmail_exec_t:s0
+/usr/libexec/dma/dma-mbox-create	system_u:object_r:sendmail_exec_t:s0
+/etc/dma/auth.conf	system_u:object_r:etc_mail_t:s0
+/var/spool/dma	system_u:object_r:mqueue_spool_t:s0
+2755 root:mail /usr/sbin/dma
+4754 root:mail /usr/libexec/dma/dma-mbox-create
+Mail queue is empty
+SNAPSHOT_VERSION_ORDER_OK
+TARGET_TESTS_OK
