@@ -1,0 +1,396 @@
+STEP 1/7: FROM docker.io/library/oraclelinux:10
+Trying to pull docker.io/library/oraclelinux:10...
+Getting image source signatures
+Copying blob sha256:25c7aab9e0229b322e1ab189e83719dcf30c7c6c9608ee9b6b484ee7c035bbf4
+Copying config sha256:6cf248c3ffde4da310c3443551484dce6c4731643f02dc17a8ddb39480cae1bf
+Writing manifest to image destination
+STEP 2/7: ARG EL_VERSION
+--> 6c72a933826c
+STEP 3/7: ARG ENABLE_EPEL=0
+--> 3aca5cc9b736
+STEP 4/7: RUN dnf -y install dnf-plugins-core oraclelinux-release-el${EL_VERSION}     && dnf config-manager --set-enabled ol${EL_VERSION}_codeready_builder     && if [ "$ENABLE_EPEL" = 1 ]; then dnf -y install oracle-epel-release-el${EL_VERSION}; fi     && dnf -y install rpm-build redhat-rpm-config gcc gcc-c++ make        patch diffutils findutils tar gzip bzip2 xz unzip shadow-utils util-linux git-core python3     && useradd --create-home builder     && dnf clean all
+Oracle Linux 10 BaseOS Latest (x86_64)          2.8 MB/s |  93 MB     00:32    
+Oracle Linux 10 Application Stream Packages (x8 1.7 MB/s | 7.0 MB     00:04    
+Last metadata expiration check: 0:00:02 ago on Wed Dec  2 09:50:20 2026.
+Package dnf-plugins-core-4.7.0-12.0.1.el10.noarch is already installed.
+Package oraclelinux-release-el10-1.0-21.el10.x86_64 is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!
+Oracle Linux 10 BaseOS Latest (x86_64)           10 kB/s | 4.2 kB     00:00    
+Oracle Linux 10 Application Stream Packages (x8 9.3 kB/s | 4.2 kB     00:00    
+Oracle Linux 10 CodeReady Builder (x86_64) - (U 976 kB/s | 2.1 MB     00:02    
+Dependencies resolved.
+================================================================================
+ Package                    Arch     Version         Repository            Size
+================================================================================
+Installing:
+ oracle-epel-release-el10   x86_64   1.0-9.el10      ol10_baseos_latest    15 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 15 k
+Installed size: 18 k
+Downloading Packages:
+oracle-epel-release-el10-1.0-9.el10.x86_64.rpm   33 kB/s |  15 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            33 kB/s |  15 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : oracle-epel-release-el10-1.0-9.el10.x86_64             1/1 
+
+Installed:
+  oracle-epel-release-el10-1.0-9.el10.x86_64                                    
+
+Complete!
+Oracle Linux 10.2 EPEL Packages for Development 2.5 MB/s | 7.8 MB     00:03    
+Last metadata expiration check: 0:00:02 ago on Wed Dec  2 09:50:37 2026.
+Package diffutils-3.10-8.el10.x86_64 is already installed.
+Package findutils-1:4.10.0-5.el10.x86_64 is already installed.
+Package tar-2:1.35-13.el10_2.x86_64 is already installed.
+Package gzip-1.13-4.el10_2.x86_64 is already installed.
+Package shadow-utils-2:4.15.0-13.el10.x86_64 is already installed.
+Package util-linux-2.40.2-23.0.1.el10_3.x86_64 is already installed.
+Package python3-3.12.15-1.0.1.el10_2.x86_64 is already installed.
+Dependencies resolved.
+=======================================================================================
+ Package                      Arch    Version                 Repository           Size
+=======================================================================================
+Installing:
+ bzip2                        x86_64  1.0.8-25.el10           ol10_baseos_latest   63 k
+ gcc                          x86_64  14.4.1-3.0.1.el10       ol10_appstream       38 M
+ gcc-c++                      x86_64  14.4.1-3.0.1.el10       ol10_appstream       15 M
+ git-core                     x86_64  2.52.1-1.el10_3         ol10_appstream      5.2 M
+ make                         x86_64  1:4.4.1-9.el10          ol10_baseos_latest  620 k
+ patch                        x86_64  2.7.6-26.el10_3.1       ol10_appstream      146 k
+ redhat-rpm-config            noarch  296-1.0.1.el10          ol10_appstream      106 k
+ rpm-build                    x86_64  4.19.1.1-29.el10_3      ol10_appstream      140 k
+ unzip                        x86_64  6.0-69.el10             ol10_baseos_latest  218 k
+ xz                           x86_64  1:5.6.2-5.el10          ol10_baseos_latest  541 k
+Upgrading:
+ libblkid                     x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  202 k
+ libfdisk                     x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  237 k
+ libmount                     x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  234 k
+ libsmartcols                 x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  160 k
+ libuuid                      x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  105 k
+ python3                      x86_64  3.12.16-2.0.1.el10_3    ol10_baseos_latest   37 k
+ python3-libs                 x86_64  3.12.16-2.0.1.el10_3    ol10_baseos_latest   11 M
+ python3-rpm                  x86_64  4.19.1.1-29.el10_3      ol10_baseos_latest  104 k
+ rpm                          x86_64  4.19.1.1-29.el10_3      ol10_baseos_latest  709 k
+ rpm-build-libs               x86_64  4.19.1.1-29.el10_3      ol10_baseos_latest  121 k
+ rpm-libs                     x86_64  4.19.1.1-29.el10_3      ol10_baseos_latest  338 k
+ rpm-plugin-syslog            x86_64  4.19.1.1-29.el10_3      ol10_appstream       46 k
+ rpm-sign-libs                x86_64  4.19.1.1-29.el10_3      ol10_baseos_latest   51 k
+ util-linux                   x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  1.5 M
+ util-linux-core              x86_64  2.40.2-24.0.1.el10_3.24 ol10_baseos_latest  700 k
+Installing dependencies:
+ annobin-docs                 noarch  13.28-1.el10            ol10_appstream      150 k
+ annobin-plugin-gcc           x86_64  13.28-1.el10            ol10_appstream      752 k
+ binutils                     x86_64  2.41-66.0.1.el10_3      ol10_baseos_latest  6.7 M
+ binutils-gold                x86_64  2.41-66.0.1.el10_3      ol10_baseos_latest  909 k
+ cpio                         x86_64  2.15-3.el10             ol10_baseos_latest  324 k
+ cpp                          x86_64  14.4.1-3.0.1.el10       ol10_appstream       13 M
+ debugedit                    x86_64  5.3-2.el10              ol10_appstream      101 k
+ dwz                          x86_64  0.16-1.el10             ol10_appstream      150 k
+ ed                           x86_64  1.20-5.el10             ol10_baseos_latest   91 k
+ efi-srpm-macros              noarch  6-8.0.1.el10            ol10_appstream       30 k
+ elfutils                     x86_64  0.195-1.el10            ol10_baseos_latest  596 k
+ elfutils-debuginfod-client   x86_64  0.195-1.el10            ol10_baseos_latest   52 k
+ file                         x86_64  5.45-12.el10            ol10_baseos_latest   90 k
+ fonts-srpm-macros            noarch  1:2.0.5-18.el10         ol10_appstream       31 k
+ forge-srpm-macros            noarch  0.4.0-6.el10            ol10_appstream       26 k
+ gcc-plugin-annobin           x86_64  14.4.1-3.0.1.el10       ol10_appstream       77 k
+ gdb-minimal                  x86_64  17.2-4.0.1.el10_3       ol10_appstream      4.7 M
+ glibc-devel                  x86_64  2.39-145.0.1.el10_2     ol10_appstream      1.1 M
+ glibc-gconv-extra            x86_64  2.39-145.0.1.el10_2     ol10_baseos_latest  1.9 M
+ go-srpm-macros               noarch  3.8.0-1.el10            ol10_appstream       34 k
+ jansson                      x86_64  2.14-3.el10             ol10_baseos_latest   45 k
+ kernel-headers               x86_64  6.12.0-264.21.1.el10_3  ol10_appstream      4.2 M
+ kernel-srpm-macros           noarch  1.0-29.0.1.el10         ol10_appstream       12 k
+ less                         x86_64  661-3.el10              ol10_baseos_latest  203 k
+ libmpc                       x86_64  1.3.1-7.el10            ol10_appstream       75 k
+ libpkgconf                   x86_64  2.1.0-3.el10            ol10_baseos_latest   38 k
+ libstdc++-devel              x86_64  14.4.1-3.0.1.el10       ol10_appstream      3.5 M
+ libxcrypt-devel              x86_64  4.4.36-10.el10          ol10_appstream       42 k
+ lua-srpm-macros              noarch  1-15.el10               ol10_appstream      8.7 k
+ ocaml-srpm-macros            noarch  10-4.el10               ol10_appstream      9.0 k
+ openblas-srpm-macros         noarch  2-19.el10               ol10_appstream      7.6 k
+ package-notes-srpm-macros    noarch  0.5-13.el10             ol10_appstream      9.1 k
+ perl-srpm-macros             noarch  1-57.el10               ol10_appstream      8.4 k
+ pkgconf                      x86_64  2.1.0-3.el10            ol10_baseos_latest   52 k
+ pkgconf-m4                   noarch  2.1.0-3.el10            ol10_baseos_latest   14 k
+ pkgconf-pkg-config           x86_64  2.1.0-3.el10            ol10_baseos_latest  9.6 k
+ pyproject-srpm-macros        noarch  1.23.2-1.el10           ol10_appstream       15 k
+ python-srpm-macros           noarch  3.12-11.el10            ol10_appstream       47 k
+ qt6-srpm-macros              noarch  6.10.1-1.el10           ol10_appstream       12 k
+ rust-toolset-srpm-macros     noarch  1.97.1-5.el10_3         ol10_appstream       28 k
+ systemd-rpm-macros           noarch  257-33.0.1.el10         ol10_baseos_latest   59 k
+ zip                          x86_64  3.0-45.el10             ol10_baseos_latest  292 k
+ zstd                         x86_64  1.5.5-9.el10            ol10_baseos_latest  475 k
+
+Transaction Summary
+=======================================================================================
+Install  53 Packages
+Upgrade  15 Packages
+
+Total download size: 116 M
+Downloading Packages:
+(1/68): bzip2-1.0.8-25.el10.x86_64.rpm           96 kB/s |  63 kB     00:00    
+(2/68): cpio-2.15-3.el10.x86_64.rpm             692 kB/s | 324 kB     00:00    
+(3/68): binutils-gold-2.41-66.0.1.el10_3.x86_64 767 kB/s | 909 kB     00:01    
+(4/68): ed-1.20-5.el10.x86_64.rpm               473 kB/s |  91 kB     00:00    
+(5/68): elfutils-debuginfod-client-0.195-1.el10 235 kB/s |  52 kB     00:00    
+(6/68): elfutils-0.195-1.el10.x86_64.rpm        1.3 MB/s | 596 kB     00:00    
+(7/68): file-5.45-12.el10.x86_64.rpm            541 kB/s |  90 kB     00:00    
+(8/68): jansson-2.14-3.el10.x86_64.rpm          193 kB/s |  45 kB     00:00    
+(9/68): less-661-3.el10.x86_64.rpm              870 kB/s | 203 kB     00:00    
+(10/68): libpkgconf-2.1.0-3.el10.x86_64.rpm     187 kB/s |  38 kB     00:00    
+(11/68): glibc-gconv-extra-2.39-145.0.1.el10_2. 1.7 MB/s | 1.9 MB     00:01    
+(12/68): make-4.4.1-9.el10.x86_64.rpm           1.3 MB/s | 620 kB     00:00    
+(13/68): pkgconf-2.1.0-3.el10.x86_64.rpm        301 kB/s |  52 kB     00:00    
+(14/68): pkgconf-m4-2.1.0-3.el10.noarch.rpm      97 kB/s |  14 kB     00:00    
+(15/68): pkgconf-pkg-config-2.1.0-3.el10.x86_64  64 kB/s | 9.6 kB     00:00    
+(16/68): systemd-rpm-macros-257-33.0.1.el10.noa 356 kB/s |  59 kB     00:00    
+(17/68): unzip-6.0-69.el10.x86_64.rpm           1.1 MB/s | 218 kB     00:00    
+(18/68): xz-5.6.2-5.el10.x86_64.rpm             1.8 MB/s | 541 kB     00:00    
+(19/68): zstd-1.5.5-9.el10.x86_64.rpm           2.2 MB/s | 475 kB     00:00    
+(20/68): zip-3.0-45.el10.x86_64.rpm             697 kB/s | 292 kB     00:00    
+(21/68): binutils-2.41-66.0.1.el10_3.x86_64.rpm 1.8 MB/s | 6.7 MB     00:03    
+(22/68): annobin-docs-13.28-1.el10.noarch.rpm   959 kB/s | 150 kB     00:00    
+(23/68): debugedit-5.3-2.el10.x86_64.rpm        506 kB/s | 101 kB     00:00    
+(24/68): annobin-plugin-gcc-13.28-1.el10.x86_64 1.7 MB/s | 752 kB     00:00    
+(25/68): dwz-0.16-1.el10.x86_64.rpm             773 kB/s | 150 kB     00:00    
+(26/68): efi-srpm-macros-6-8.0.1.el10.noarch.rp 203 kB/s |  30 kB     00:00    
+(27/68): fonts-srpm-macros-2.0.5-18.el10.noarch 193 kB/s |  31 kB     00:00    
+(28/68): forge-srpm-macros-0.4.0-6.el10.noarch. 177 kB/s |  26 kB     00:00    
+(29/68): cpp-14.4.1-3.0.1.el10.x86_64.rpm       1.6 MB/s |  13 MB     00:08    
+(30/68): gcc-plugin-annobin-14.4.1-3.0.1.el10.x 379 kB/s |  77 kB     00:00    
+(31/68): gcc-c++-14.4.1-3.0.1.el10.x86_64.rpm   1.5 MB/s |  15 MB     00:10    
+(32/68): gdb-minimal-17.2-4.0.1.el10_3.x86_64.r 1.7 MB/s | 4.7 MB     00:02    
+(33/68): glibc-devel-2.39-145.0.1.el10_2.x86_64 1.2 MB/s | 1.1 MB     00:00    
+(34/68): go-srpm-macros-3.8.0-1.el10.noarch.rpm 127 kB/s |  34 kB     00:00    
+(35/68): git-core-2.52.1-1.el10_3.x86_64.rpm    1.6 MB/s | 5.2 MB     00:03    
+(36/68): kernel-srpm-macros-1.0-29.0.1.el10.noa  80 kB/s |  12 kB     00:00    
+(37/68): libmpc-1.3.1-7.el10.x86_64.rpm         423 kB/s |  75 kB     00:00    
+(38/68): kernel-headers-6.12.0-264.21.1.el10_3. 1.6 MB/s | 4.2 MB     00:02    
+(39/68): libxcrypt-devel-4.4.36-10.el10.x86_64. 100 kB/s |  42 kB     00:00    
+(40/68): lua-srpm-macros-1-15.el10.noarch.rpm    51 kB/s | 8.7 kB     00:00    
+(41/68): ocaml-srpm-macros-10-4.el10.noarch.rpm  57 kB/s | 9.0 kB     00:00    
+(42/68): openblas-srpm-macros-2-19.el10.noarch.  55 kB/s | 7.6 kB     00:00    
+(43/68): package-notes-srpm-macros-0.5-13.el10.  61 kB/s | 9.1 kB     00:00    
+(44/68): patch-2.7.6-26.el10_3.1.x86_64.rpm     655 kB/s | 146 kB     00:00    
+(45/68): perl-srpm-macros-1-57.el10.noarch.rpm   42 kB/s | 8.4 kB     00:00    
+(46/68): pyproject-srpm-macros-1.23.2-1.el10.no 111 kB/s |  15 kB     00:00    
+(47/68): python-srpm-macros-3.12-11.el10.noarch 267 kB/s |  47 kB     00:00    
+(48/68): libstdc++-devel-14.4.1-3.0.1.el10.x86_ 1.5 MB/s | 3.5 MB     00:02    
+(49/68): qt6-srpm-macros-6.10.1-1.el10.noarch.r  86 kB/s |  12 kB     00:00    
+(50/68): redhat-rpm-config-296-1.0.1.el10.noarc 626 kB/s | 106 kB     00:00    
+(51/68): rpm-build-4.19.1.1-29.el10_3.x86_64.rp 700 kB/s | 140 kB     00:00    
+(52/68): rust-toolset-srpm-macros-1.97.1-5.el10 198 kB/s |  28 kB     00:00    
+(53/68): libblkid-2.40.2-24.0.1.el10_3.24.x86_6 745 kB/s | 202 kB     00:00    
+(54/68): libfdisk-2.40.2-24.0.1.el10_3.24.x86_6 866 kB/s | 237 kB     00:00    
+(55/68): libsmartcols-2.40.2-24.0.1.el10_3.24.x 756 kB/s | 160 kB     00:00    
+(56/68): libmount-2.40.2-24.0.1.el10_3.24.x86_6 935 kB/s | 234 kB     00:00    
+(57/68): libuuid-2.40.2-24.0.1.el10_3.24.x86_64 627 kB/s | 105 kB     00:00    
+(58/68): python3-3.12.16-2.0.1.el10_3.x86_64.rp  93 kB/s |  37 kB     00:00    
+(59/68): python3-rpm-4.19.1.1-29.el10_3.x86_64. 446 kB/s | 104 kB     00:00    
+(60/68): rpm-4.19.1.1-29.el10_3.x86_64.rpm      1.1 MB/s | 709 kB     00:00    
+(61/68): rpm-build-libs-4.19.1.1-29.el10_3.x86_ 477 kB/s | 121 kB     00:00    
+(62/68): rpm-libs-4.19.1.1-29.el10_3.x86_64.rpm 841 kB/s | 338 kB     00:00    
+(63/68): rpm-sign-libs-4.19.1.1-29.el10_3.x86_6 264 kB/s |  51 kB     00:00    
+(64/68): util-linux-2.40.2-24.0.1.el10_3.24.x86 1.0 MB/s | 1.5 MB     00:01    
+(65/68): util-linux-core-2.40.2-24.0.1.el10_3.2 977 kB/s | 700 kB     00:00    
+(66/68): rpm-plugin-syslog-4.19.1.1-29.el10_3.x 263 kB/s |  46 kB     00:00    
+(67/68): gcc-14.4.1-3.0.1.el10.x86_64.rpm       1.7 MB/s |  38 MB     00:23    
+(68/68): python3-libs-3.12.16-2.0.1.el10_3.x86_ 1.7 MB/s |  11 MB     00:06    
+--------------------------------------------------------------------------------
+Total                                           4.1 MB/s | 116 MB     00:28     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Upgrading        : rpm-libs-4.19.1.1-29.el10_3.x86_64                    1/83 
+  Upgrading        : libuuid-2.40.2-24.0.1.el10_3.24.x86_64                2/83 
+  Upgrading        : libblkid-2.40.2-24.0.1.el10_3.24.x86_64               3/83 
+  Running scriptlet: rpm-4.19.1.1-29.el10_3.x86_64                         4/83 
+  Upgrading        : rpm-4.19.1.1-29.el10_3.x86_64                         4/83 
+  Installing       : libmpc-1.3.1-7.el10.x86_64                            5/83 
+  Installing       : elfutils-debuginfod-client-0.195-1.el10.x86_64        6/83 
+  Installing       : elfutils-0.195-1.el10.x86_64                          7/83 
+  Installing       : gdb-minimal-17.2-4.0.1.el10_3.x86_64                  8/83 
+  Upgrading        : libmount-2.40.2-24.0.1.el10_3.24.x86_64               9/83 
+  Upgrading        : rpm-build-libs-4.19.1.1-29.el10_3.x86_64             10/83 
+  Upgrading        : libsmartcols-2.40.2-24.0.1.el10_3.24.x86_64          11/83 
+  Installing       : dwz-0.16-1.el10.x86_64                               12/83 
+  Installing       : xz-1:5.6.2-5.el10.x86_64                             13/83 
+  Installing       : unzip-6.0-69.el10.x86_64                             14/83 
+  Installing       : jansson-2.14-3.el10.x86_64                           15/83 
+  Installing       : binutils-gold-2.41-66.0.1.el10_3.x86_64              16/83 
+  Running scriptlet: binutils-gold-2.41-66.0.1.el10_3.x86_64              16/83 
+  Installing       : binutils-2.41-66.0.1.el10_3.x86_64                   17/83 
+  Running scriptlet: binutils-2.41-66.0.1.el10_3.x86_64                   17/83 
+  Installing       : file-5.45-12.el10.x86_64                             18/83 
+  Installing       : debugedit-5.3-2.el10.x86_64                          19/83 
+  Installing       : zip-3.0-45.el10.x86_64                               20/83 
+  Upgrading        : util-linux-core-2.40.2-24.0.1.el10_3.24.x86_64       21/83 
+  Installing       : cpp-14.4.1-3.0.1.el10.x86_64                         22/83 
+  Installing       : efi-srpm-macros-6-8.0.1.el10.noarch                  23/83 
+  Installing       : lua-srpm-macros-1-15.el10.noarch                     24/83 
+  Upgrading        : libfdisk-2.40.2-24.0.1.el10_3.24.x86_64              25/83 
+  Upgrading        : python3-3.12.16-2.0.1.el10_3.x86_64                  26/83 
+  Upgrading        : python3-libs-3.12.16-2.0.1.el10_3.x86_64             27/83 
+  Upgrading        : rpm-sign-libs-4.19.1.1-29.el10_3.x86_64              28/83 
+  Installing       : rust-toolset-srpm-macros-1.97.1-5.el10_3.noarch      29/83 
+  Installing       : qt6-srpm-macros-6.10.1-1.el10.noarch                 30/83 
+  Installing       : perl-srpm-macros-1-57.el10.noarch                    31/83 
+  Installing       : package-notes-srpm-macros-0.5-13.el10.noarch         32/83 
+  Installing       : openblas-srpm-macros-2-19.el10.noarch                33/83 
+  Installing       : ocaml-srpm-macros-10-4.el10.noarch                   34/83 
+  Installing       : libstdc++-devel-14.4.1-3.0.1.el10.x86_64             35/83 
+  Installing       : kernel-srpm-macros-1.0-29.0.1.el10.noarch            36/83 
+  Installing       : kernel-headers-6.12.0-264.21.1.el10_3.x86_64         37/83 
+  Installing       : annobin-docs-13.28-1.el10.noarch                     38/83 
+  Installing       : zstd-1.5.5-9.el10.x86_64                             39/83 
+  Installing       : pkgconf-m4-2.1.0-3.el10.noarch                       40/83 
+  Installing       : make-1:4.4.1-9.el10.x86_64                           41/83 
+  Installing       : libpkgconf-2.1.0-3.el10.x86_64                       42/83 
+  Installing       : pkgconf-2.1.0-3.el10.x86_64                          43/83 
+  Installing       : pkgconf-pkg-config-2.1.0-3.el10.x86_64               44/83 
+  Installing       : glibc-devel-2.39-145.0.1.el10_2.x86_64               45/83 
+  Installing       : libxcrypt-devel-4.4.36-10.el10.x86_64                46/83 
+  Installing       : gcc-14.4.1-3.0.1.el10.x86_64                         47/83 
+  Installing       : annobin-plugin-gcc-13.28-1.el10.x86_64               48/83 
+  Installing       : gcc-plugin-annobin-14.4.1-3.0.1.el10.x86_64          49/83 
+  Installing       : less-661-3.el10.x86_64                               50/83 
+  Installing       : ed-1.20-5.el10.x86_64                                51/83 
+  Installing       : patch-2.7.6-26.el10_3.1.x86_64                       52/83 
+  Installing       : cpio-2.15-3.el10.x86_64                              53/83 
+  Installing       : bzip2-1.0.8-25.el10.x86_64                           54/83 
+  Installing       : fonts-srpm-macros-1:2.0.5-18.el10.noarch             55/83 
+  Installing       : forge-srpm-macros-0.4.0-6.el10.noarch                56/83 
+  Installing       : go-srpm-macros-3.8.0-1.el10.noarch                   57/83 
+  Installing       : python-srpm-macros-3.12-11.el10.noarch               58/83 
+  Installing       : redhat-rpm-config-296-1.0.1.el10.noarch              59/83 
+  Running scriptlet: redhat-rpm-config-296-1.0.1.el10.noarch              59/83 
+  Installing       : rpm-build-4.19.1.1-29.el10_3.x86_64                  60/83 
+  Installing       : pyproject-srpm-macros-1.23.2-1.el10.noarch           61/83 
+  Installing       : git-core-2.52.1-1.el10_3.x86_64                      62/83 
+  Installing       : gcc-c++-14.4.1-3.0.1.el10.x86_64                     63/83 
+  Upgrading        : python3-rpm-4.19.1.1-29.el10_3.x86_64                64/83 
+  Upgrading        : util-linux-2.40.2-24.0.1.el10_3.24.x86_64            65/83 
+  Running scriptlet: util-linux-2.40.2-24.0.1.el10_3.24.x86_64            65/83 
+  Upgrading        : rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64          66/83 
+  Installing       : systemd-rpm-macros-257-33.0.1.el10.noarch            67/83 
+  Installing       : glibc-gconv-extra-2.39-145.0.1.el10_2.x86_64         68/83 
+  Running scriptlet: glibc-gconv-extra-2.39-145.0.1.el10_2.x86_64         68/83 
+  Running scriptlet: util-linux-2.40.2-23.0.1.el10_3.x86_64               69/83 
+  Cleanup          : util-linux-2.40.2-23.0.1.el10_3.x86_64               69/83 
+  Running scriptlet: util-linux-2.40.2-23.0.1.el10_3.x86_64               69/83 
+  Cleanup          : util-linux-core-2.40.2-23.0.1.el10_3.x86_64          70/83 
+  Cleanup          : libfdisk-2.40.2-23.0.1.el10_3.x86_64                 71/83 
+  Cleanup          : libmount-2.40.2-23.0.1.el10_3.x86_64                 72/83 
+  Cleanup          : python3-rpm-4.19.1.1-25.el10.x86_64                  73/83 
+  Cleanup          : rpm-build-libs-4.19.1.1-25.el10.x86_64               74/83 
+  Cleanup          : rpm-sign-libs-4.19.1.1-25.el10.x86_64                75/83 
+  Cleanup          : rpm-plugin-syslog-4.19.1.1-25.el10.x86_64            76/83 
+  Cleanup          : python3-3.12.15-1.0.1.el10_2.x86_64                  77/83 
+  Cleanup          : python3-libs-3.12.15-1.0.1.el10_2.x86_64             78/83 
+  Cleanup          : rpm-4.19.1.1-25.el10.x86_64                          79/83 
+  Cleanup          : libblkid-2.40.2-23.0.1.el10_3.x86_64                 80/83 
+  Cleanup          : libuuid-2.40.2-23.0.1.el10_3.x86_64                  81/83 
+  Cleanup          : rpm-libs-4.19.1.1-25.el10.x86_64                     82/83 
+  Cleanup          : libsmartcols-2.40.2-23.0.1.el10_3.x86_64             83/83 
+  Running scriptlet: rpm-4.19.1.1-29.el10_3.x86_64                        83/83 
+  Running scriptlet: libsmartcols-2.40.2-23.0.1.el10_3.x86_64             83/83 
+
+Upgraded:
+  libblkid-2.40.2-24.0.1.el10_3.24.x86_64                                       
+  libfdisk-2.40.2-24.0.1.el10_3.24.x86_64                                       
+  libmount-2.40.2-24.0.1.el10_3.24.x86_64                                       
+  libsmartcols-2.40.2-24.0.1.el10_3.24.x86_64                                   
+  libuuid-2.40.2-24.0.1.el10_3.24.x86_64                                        
+  python3-3.12.16-2.0.1.el10_3.x86_64                                           
+  python3-libs-3.12.16-2.0.1.el10_3.x86_64                                      
+  python3-rpm-4.19.1.1-29.el10_3.x86_64                                         
+  rpm-4.19.1.1-29.el10_3.x86_64                                                 
+  rpm-build-libs-4.19.1.1-29.el10_3.x86_64                                      
+  rpm-libs-4.19.1.1-29.el10_3.x86_64                                            
+  rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64                                   
+  rpm-sign-libs-4.19.1.1-29.el10_3.x86_64                                       
+  util-linux-2.40.2-24.0.1.el10_3.24.x86_64                                     
+  util-linux-core-2.40.2-24.0.1.el10_3.24.x86_64                                
+Installed:
+  annobin-docs-13.28-1.el10.noarch                                              
+  annobin-plugin-gcc-13.28-1.el10.x86_64                                        
+  binutils-2.41-66.0.1.el10_3.x86_64                                            
+  binutils-gold-2.41-66.0.1.el10_3.x86_64                                       
+  bzip2-1.0.8-25.el10.x86_64                                                    
+  cpio-2.15-3.el10.x86_64                                                       
+  cpp-14.4.1-3.0.1.el10.x86_64                                                  
+  debugedit-5.3-2.el10.x86_64                                                   
+  dwz-0.16-1.el10.x86_64                                                        
+  ed-1.20-5.el10.x86_64                                                         
+  efi-srpm-macros-6-8.0.1.el10.noarch                                           
+  elfutils-0.195-1.el10.x86_64                                                  
+  elfutils-debuginfod-client-0.195-1.el10.x86_64                                
+  file-5.45-12.el10.x86_64                                                      
+  fonts-srpm-macros-1:2.0.5-18.el10.noarch                                      
+  forge-srpm-macros-0.4.0-6.el10.noarch                                         
+  gcc-14.4.1-3.0.1.el10.x86_64                                                  
+  gcc-c++-14.4.1-3.0.1.el10.x86_64                                              
+  gcc-plugin-annobin-14.4.1-3.0.1.el10.x86_64                                   
+  gdb-minimal-17.2-4.0.1.el10_3.x86_64                                          
+  git-core-2.52.1-1.el10_3.x86_64                                               
+  glibc-devel-2.39-145.0.1.el10_2.x86_64                                        
+  glibc-gconv-extra-2.39-145.0.1.el10_2.x86_64                                  
+  go-srpm-macros-3.8.0-1.el10.noarch                                            
+  jansson-2.14-3.el10.x86_64                                                    
+  kernel-headers-6.12.0-264.21.1.el10_3.x86_64                                  
+  kernel-srpm-macros-1.0-29.0.1.el10.noarch                                     
+  less-661-3.el10.x86_64                                                        
+  libmpc-1.3.1-7.el10.x86_64                                                    
+  libpkgconf-2.1.0-3.el10.x86_64                                                
+  libstdc++-devel-14.4.1-3.0.1.el10.x86_64                                      
+  libxcrypt-devel-4.4.36-10.el10.x86_64                                         
+  lua-srpm-macros-1-15.el10.noarch                                              
+  make-1:4.4.1-9.el10.x86_64                                                    
+  ocaml-srpm-macros-10-4.el10.noarch                                            
+  openblas-srpm-macros-2-19.el10.noarch                                         
+  package-notes-srpm-macros-0.5-13.el10.noarch                                  
+  patch-2.7.6-26.el10_3.1.x86_64                                                
+  perl-srpm-macros-1-57.el10.noarch                                             
+  pkgconf-2.1.0-3.el10.x86_64                                                   
+  pkgconf-m4-2.1.0-3.el10.noarch                                                
+  pkgconf-pkg-config-2.1.0-3.el10.x86_64                                        
+  pyproject-srpm-macros-1.23.2-1.el10.noarch                                    
+  python-srpm-macros-3.12-11.el10.noarch                                        
+  qt6-srpm-macros-6.10.1-1.el10.noarch                                          
+  redhat-rpm-config-296-1.0.1.el10.noarch                                       
+  rpm-build-4.19.1.1-29.el10_3.x86_64                                           
+  rust-toolset-srpm-macros-1.97.1-5.el10_3.noarch                               
+  systemd-rpm-macros-257-33.0.1.el10.noarch                                     
+  unzip-6.0-69.el10.x86_64                                                      
+  xz-1:5.6.2-5.el10.x86_64                                                      
+  zip-3.0-45.el10.x86_64                                                        
+  zstd-1.5.5-9.el10.x86_64                                                      
+
+Complete!
+23 files removed
+--> 01d8063f4896
+STEP 5/7: COPY build-rpm.sh /usr/local/bin/build-rpm
+--> ba1282626dbd
+STEP 6/7: RUN chmod 0755 /usr/local/bin/build-rpm
+--> a6197b0d9570
+STEP 7/7: ENTRYPOINT ["/usr/local/bin/build-rpm"]
+COMMIT localhost/dma-epel-builder:ol10-amd64
+--> 9373f38830d4
+Successfully tagged localhost/dma-epel-builder:ol10-amd64
+9373f38830d492a95363687fc1a594b18134c7e233dd49907ec60cd2e7dac59e

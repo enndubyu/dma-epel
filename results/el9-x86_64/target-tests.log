@@ -1,0 +1,245 @@
+Last metadata expiration check: 0:08:43 ago on Wed Dec  2 10:08:15 2026.
+Package openssl-1:3.5.9-1.0.1.el9_9.x86_64 is already installed.
+Package python3-3.9.25-17.0.1.el9_9.x86_64 is already installed.
+Dependencies resolved.
+================================================================================
+ Package                  Arch    Version              Repository          Size
+================================================================================
+Installing:
+ dma                      x86_64  0.14-3.el9           @commandline        52 k
+ dma-selinux              noarch  0.14-3.el9           @commandline        18 k
+Installing dependencies:
+ rpm-plugin-selinux       x86_64  4.16.1.3-43.el9_9    ol9_baseos_latest   14 k
+ selinux-policy           noarch  38.1.86-1.0.1.el9    ol9_baseos_latest   48 k
+ selinux-policy-targeted  noarch  38.1.86-1.0.1.el9    ol9_baseos_latest  7.9 M
+
+Transaction Summary
+================================================================================
+Install  5 Packages
+
+Total size: 8.0 M
+Total download size: 8.0 M
+Installed size: 18 M
+Downloading Packages:
+(1/3): rpm-plugin-selinux-4.16.1.3-43.el9_9.x86  29 kB/s |  14 kB     00:00    
+(2/3): selinux-policy-38.1.86-1.0.1.el9.noarch.  71 kB/s |  48 kB     00:00    
+(3/3): selinux-policy-targeted-38.1.86-1.0.1.el 2.8 MB/s | 7.9 MB     00:02    
+--------------------------------------------------------------------------------
+Total                                           2.8 MB/s | 8.0 MB     00:02     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Running scriptlet: selinux-policy-targeted-38.1.86-1.0.1.el9.noarch       1/1 
+  Preparing        :                                                        1/1 
+  Installing       : selinux-policy-38.1.86-1.0.1.el9.noarch                1/5 
+  Running scriptlet: selinux-policy-38.1.86-1.0.1.el9.noarch                1/5 
+  Running scriptlet: selinux-policy-targeted-38.1.86-1.0.1.el9.noarch       2/5 
+  Installing       : selinux-policy-targeted-38.1.86-1.0.1.el9.noarch       2/5 
+  Running scriptlet: selinux-policy-targeted-38.1.86-1.0.1.el9.noarch       2/5 
+  Installing       : dma-0.14-3.el9.x86_64                                  3/5 
+  Running scriptlet: dma-0.14-3.el9.x86_64                                  3/5 
+  Installing       : dma-selinux-0.14-3.el9.noarch                          4/5 
+  Running scriptlet: dma-selinux-0.14-3.el9.noarch                          4/5 
+  Installing       : rpm-plugin-selinux-4.16.1.3-43.el9_9.x86_64            5/5 
+  Running scriptlet: selinux-policy-targeted-38.1.86-1.0.1.el9.noarch       5/5 
+  Running scriptlet: rpm-plugin-selinux-4.16.1.3-43.el9_9.x86_64            5/5 
+  Verifying        : rpm-plugin-selinux-4.16.1.3-43.el9_9.x86_64            1/5 
+  Verifying        : selinux-policy-38.1.86-1.0.1.el9.noarch                2/5 
+  Verifying        : selinux-policy-targeted-38.1.86-1.0.1.el9.noarch       3/5 
+  Verifying        : dma-0.14-3.el9.x86_64                                  4/5 
+  Verifying        : dma-selinux-0.14-3.el9.noarch                          5/5 
+
+Installed:
+  dma-0.14-3.el9.x86_64                                                         
+  dma-selinux-0.14-3.el9.noarch                                                 
+  rpm-plugin-selinux-4.16.1.3-43.el9_9.x86_64                                   
+  selinux-policy-38.1.86-1.0.1.el9.noarch                                       
+  selinux-policy-targeted-38.1.86-1.0.1.el9.noarch                              
+
+Complete!
+/etc/dma/dma.conf: OK
+/etc/dma/auth.conf: OK
+/usr/sbin/sendmail.dma - priority 20
+dma_local
+/usr/sbin/dma	system_u:object_r:sendmail_exec_t:s0
+/usr/libexec/dma/dma-mbox-create	system_u:object_r:sendmail_exec_t:s0
+/etc/dma/auth.conf	system_u:object_r:etc_mail_t:s0
+/var/spool/dma	system_u:object_r:mqueue_spool_t:s0
+2755 root:mail /usr/sbin/dma
+4754 root:mail /usr/libexec/dma/dma-mbox-create
+Mail queue is empty
+starttls: received EHLO
+starttls: received STARTTLS
+starttls: received EHLO
+starttls: received AUTH
+starttls: received MAIL
+starttls: received RCPT
+starttls: received DATA
+starttls: received QUIT
+starttls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+implicit-tls: received EHLO
+implicit-tls: received AUTH
+implicit-tls: received MAIL
+implicit-tls: received RCPT
+implicit-tls: received DATA
+implicit-tls: received QUIT
+implicit-tls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+Last metadata expiration check: 0:09:18 ago on Wed Dec  2 10:08:15 2026.
+Error: 
+ Problem 1: package dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64 from @commandline conflicts with dma provided by dma-0.14-3.el9.x86_64 from @System
+  - conflicting requests
+  - problem with installed package dma-0.14-3.el9.x86_64
+ Problem 2: package dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noarch from @commandline conflicts with dma-selinux provided by dma-selinux-0.14-3.el9.noarch from @System
+  - conflicting requests
+  - problem with installed package dma-selinux-0.14-3.el9.noarch
+(try to add '--allowerasing' to command line to replace conflicting packages or '--skip-broken' to skip uninstallable packages or '--nobest' to use not only best candidate packages)
+Last metadata expiration check: 0:09:22 ago on Wed Dec  2 10:08:15 2026.
+Dependencies resolved.
+================================================================================
+ Package          Arch    Version                          Repository      Size
+================================================================================
+Installing:
+ dma-git          x86_64  0.14^git499.gf4e1d913e6f3-3.el9  @commandline    53 k
+ dma-git-selinux  noarch  0.14^git499.gf4e1d913e6f3-3.el9  @commandline    19 k
+Removing dependent packages:
+ dma              x86_64  0.14-3.el9                       @@commandline  105 k
+ dma-selinux      noarch  0.14-3.el9                       @@commandline   81 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+Remove   2 Packages
+
+Total size: 72 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         1/4 
+warning: /etc/dma/auth.conf created as /etc/dma/auth.conf.rpmnew
+
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         1/4 
+  Installing       : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noar   2/4 
+  Running scriptlet: dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noar   2/4 
+libsemanage.semanage_direct_remove_key: Removing last dma_local module (no other dma_local module exists at another priority).
+
+  Erasing          : dma-selinux-0.14-3.el9.noarch                          3/4 
+  Running scriptlet: dma-selinux-0.14-3.el9.noarch                          3/4 
+  Running scriptlet: dma-0.14-3.el9.x86_64                                  4/4 
+  Erasing          : dma-0.14-3.el9.x86_64                                  4/4 
+  Running scriptlet: dma-0.14-3.el9.x86_64                                  4/4 
+  Verifying        : dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         1/4 
+  Verifying        : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noar   2/4 
+  Verifying        : dma-0.14-3.el9.x86_64                                  3/4 
+  Verifying        : dma-selinux-0.14-3.el9.noarch                          4/4 
+
+Installed:
+  dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64                                
+  dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noarch                        
+Removed:
+  dma-0.14-3.el9.x86_64              dma-selinux-0.14-3.el9.noarch             
+
+Complete!
+dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64
+dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noarch
+package dma is not installed
+package dma-selinux is not installed
+/etc/dma/dma.conf: OK
+/etc/dma/auth.conf: OK
+/usr/sbin/sendmail.dma-git - priority 20
+dma_git
+/usr/sbin/dma	system_u:object_r:sendmail_exec_t:s0
+/usr/libexec/dma/dma-mbox-create	system_u:object_r:sendmail_exec_t:s0
+/etc/dma/auth.conf	system_u:object_r:etc_mail_t:s0
+/var/spool/dma	system_u:object_r:mqueue_spool_t:s0
+2755 root:mail /usr/sbin/dma
+4754 root:mail /usr/libexec/dma/dma-mbox-create
+Mail queue is empty
+starttls: received EHLO
+starttls: received STARTTLS
+starttls: received EHLO
+starttls: received AUTH
+starttls: received MAIL
+starttls: received RCPT
+starttls: received DATA
+starttls: received QUIT
+starttls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+implicit-tls: received EHLO
+implicit-tls: received AUTH
+implicit-tls: received MAIL
+implicit-tls: received RCPT
+implicit-tls: received DATA
+implicit-tls: received QUIT
+implicit-tls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+Last metadata expiration check: 0:09:52 ago on Wed Dec  2 10:08:15 2026.
+Dependencies resolved.
+================================================================================
+ Package          Arch    Version                          Repository      Size
+================================================================================
+Installing:
+ dma              x86_64  0.14-3.el9                       @commandline    52 k
+ dma-selinux      noarch  0.14-3.el9                       @commandline    18 k
+Removing dependent packages:
+ dma-git          x86_64  0.14^git499.gf4e1d913e6f3-3.el9  @@commandline  106 k
+ dma-git-selinux  noarch  0.14^git499.gf4e1d913e6f3-3.el9  @@commandline   81 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+Remove   2 Packages
+
+Total size: 71 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : dma-0.14-3.el9.x86_64                                  1/4 
+warning: /etc/dma/auth.conf created as /etc/dma/auth.conf.rpmnew
+
+  Running scriptlet: dma-0.14-3.el9.x86_64                                  1/4 
+  Installing       : dma-selinux-0.14-3.el9.noarch                          2/4 
+  Running scriptlet: dma-selinux-0.14-3.el9.noarch                          2/4 
+libsemanage.semanage_direct_remove_key: Removing last dma_git module (no other dma_git module exists at another priority).
+
+  Erasing          : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noar   3/4 
+  Running scriptlet: dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noar   3/4 
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         4/4 
+  Erasing          : dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         4/4 
+  Running scriptlet: dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         4/4 
+  Verifying        : dma-0.14-3.el9.x86_64                                  1/4 
+  Verifying        : dma-selinux-0.14-3.el9.noarch                          2/4 
+  Verifying        : dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64         3/4 
+  Verifying        : dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noar   4/4 
+
+Installed:
+  dma-0.14-3.el9.x86_64              dma-selinux-0.14-3.el9.noarch             
+Removed:
+  dma-git-0.14^git499.gf4e1d913e6f3-3.el9.x86_64                                
+  dma-git-selinux-0.14^git499.gf4e1d913e6f3-3.el9.noarch                        
+
+Complete!
+dma-0.14-3.el9.x86_64
+dma-selinux-0.14-3.el9.noarch
+package dma-git is not installed
+package dma-git-selinux is not installed
+/etc/dma/dma.conf: OK
+/etc/dma/auth.conf: OK
+/usr/sbin/sendmail.dma - priority 20
+dma_local
+/usr/sbin/dma	system_u:object_r:sendmail_exec_t:s0
+/usr/libexec/dma/dma-mbox-create	system_u:object_r:sendmail_exec_t:s0
+/etc/dma/auth.conf	system_u:object_r:etc_mail_t:s0
+/var/spool/dma	system_u:object_r:mqueue_spool_t:s0
+2755 root:mail /usr/sbin/dma
+4754 root:mail /usr/libexec/dma/dma-mbox-create
+Mail queue is empty
+SNAPSHOT_VERSION_ORDER_OK
+TARGET_TESTS_OK

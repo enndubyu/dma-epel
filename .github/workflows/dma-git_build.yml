@@ -1,0 +1,59 @@
+name: Trigger dma-git build upon spec update or upstream commit
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  push:
+    branches:
+      - master
+    paths:
+      - 'git/dma-git.spec'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify-webhook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the package spec
+        if: github.event_name == 'schedule'
+        uses: actions/checkout@v7
+
+      - name: Compare upstream master commit hash with the spec
+        if: github.event_name == 'schedule'
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream=$(git ls-remote https://github.com/corecode/dma.git refs/heads/master | awk '{print $1}')
+          packaged=$(awk '$1 == "%global" && $2 == "commit" {print $3}' git/dma-git.spec)
+          [[ "$upstream" =~ ^[0-9a-f]{40}$ && "$packaged" =~ ^[0-9a-f]{40}$ ]]
+          echo "Upstream: $upstream"
+          echo "Spec:     $packaged"
+          if [[ "$upstream" != "$packaged" ]]; then
+            echo 'rebuild=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'rebuild=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Call COPR webhook to trigger a dma-git build
+        if: github.event_name != 'schedule' || steps.compare.outputs.rebuild == 'true'
+        env:
+          WEBHOOK_URL: ${{ secrets.DMA_GIT_WEBHOOK_URL }}
+          WEBHOOK_PAYLOAD: |
+            {
+              "event": "dma-git_rebuild",
+              "repository": ${{ toJSON(github.repository) }},
+              "branch": ${{ toJSON(github.ref_name) }},
+              "commit": ${{ toJSON(github.sha) }},
+              "actor": ${{ toJSON(github.actor) }},
+              "trigger": ${{ toJSON(github.event_name) }}
+            }
+        run: |
+          test -n "$WEBHOOK_URL"
+          curl --fail --silent --show-error --connect-timeout 15 --max-time 90 \
+            --request POST --output /dev/null "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            --data "$WEBHOOK_PAYLOAD"

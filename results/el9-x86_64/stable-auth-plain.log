@@ -1,0 +1,16 @@
+starttls: received EHLO
+starttls: received STARTTLS
+starttls: received EHLO
+starttls: received AUTH
+starttls: received MAIL
+starttls: received RCPT
+starttls: received DATA
+starttls: received QUIT
+starttls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
+implicit-tls: received EHLO
+implicit-tls: received AUTH
+implicit-tls: received MAIL
+implicit-tls: received RCPT
+implicit-tls: received DATA
+implicit-tls: received QUIT
+implicit-tls: AUTH_PLAIN_TLS_OK; certificate verification enabled; loopback only
